@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow function</title>
+</head>
+<body>
+    <script>
+        // const sayHello = (name) =>{
+        //     const say = `Hello ${name}`;
+        //     console.info(say);
+        // }
+
+        // arrow function tanpa block
+        // const sayHello = (name) => console.info(`Hallo ${name}`);
+
+        // arrow function tanpa kurung parameter
+        const sayHello = name => console.info(`Hallo ${name}`);
+
+        sayHello('Dony');
+
+        // return pada arrow function
+        // arrow function tanpa block
+        const sum = (first, second) => first + second;
+
+        // arrow function dengan block
+        const sum2 = (first, second) => {
+            return first + second;
+        }
+        console.info(sum(100, 100));
+        console.info(sum2(100, 100));
+
+        // arrow function sebagai parameter
+
+        function giveMeName(callback){
+            callback("Dony");
+        }
+
+        // function biasa sebagai parameter
+        giveMeName(function(name){
+            console.info(`Hallo ${name}`);
+        })
+
+        // arrow function sebagai parameter
+        giveMeName( name => console.info(`Hallo ${name}`) );
+    </script>
+</body>
+</html>

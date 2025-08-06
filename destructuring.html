@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destructuring</title>
+</head>
+<body>
+    <script>
+        {
+            // const names = ["Dony", "Yuli", "Handoko", "Budi", "Doremi"];
+        // const firstName = names[0];
+        // const middleName = names[1];
+        // const lastName = names[2];
+        
+
+        // console.info(firstName);
+        // console.info(middleName);
+        // console.info(lastName);
+
+
+        // menggunakan cara destructuring
+
+        const names = ["Dony", "Yuli", "Handoko", "Budi", "Doremi"];
+        const [firstName, middleName, lastName, ...others] = names;
+
+        console.info(firstName);
+        console.info(middleName);
+        console.info(lastName);
+        console.info(others);
+        }
+
+        {
+            // destructuring dalam object
+
+            const person = {
+                firstName: "Dony",
+                middleName: "Yuli",
+                lastName: "Handoko",
+                addres: {
+                    street: "Jalan Belum Dibangun",
+                    city: "Tangerang",
+                    country: "Indonesia"
+                },
+                hobbi: "Coding",
+
+            }
+
+            const {firstName, middleName, lastName, addres:{street, city, country}, ...others} = person;
+
+            console.info(firstName);
+            console.info(middleName);
+            console.info(lastName);
+            console.info(street);
+            console.info(city);
+            console.info(country);
+            console.info(others);
+        }
+        {
+            // destructuring pada object parameter function
+            function displayPerson({firstName, middleName, lastName}){
+                console.info(firstName);
+                console.info(middleName);
+                console.info(lastName);
+            }
+
+            const orang = {
+                firstName: "Fajar",
+                middleName: "Adi",
+                lastName: "Nugraha"
+            }
+
+            displayPerson(orang);
+
+
+            function sum([first, second]){
+                return first + second;
+            }
+
+            console.info(sum([1, 2]));
+            console.info(sum([4, 10]));
+        }
+        {
+            // default value di destructuring 
+            // array
+            const array = ["Dony", "Yuli"];
+            const [firstName, middleName, lastName = "Handoko"] = array;
+
+            console.info(firstName);
+            console.info(middleName);
+            console.info(lastName);
+
+        }
+
+    
+        {
+            // default value di desctructuring object
+            const person = {
+                firstName: "Sigit",
+                middleName: "Adi",
+                
+            }
+
+            const {firstName, middleName, lastName = "Nugraha"} = person;
+            console.info(firstName);
+            console.info(middleName);
+            console.info(lastName);
+        }
+
+        {
+            // mengubah nama variabel di desctructuring object
+            const person = {
+                firstName: "Fajri",
+                middleName: "Adi",
+                lastName: "Nugraha"
+                
+            }
+
+            const {firstName: namaDepan, middleName: namaTengah, lastName: namaBelakang = "Nugraha"} = person;
+            console.info(namaDepan);
+            console.info(namaTengah);
+            console.info(namaBelakang);
+        }
+
+
+    </script>
+</body>
+</html>

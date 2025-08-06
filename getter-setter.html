@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setter dan Getter</title>
+</head>
+<body>
+    <script>
+        // getter
+
+        const person = {
+            firstName: "Dony",
+            middleName: "Yuli",
+            lastName: "Handoko",
+
+            get fullName(){
+                return `${this.firstName} ${this.middleName} ${this.lastName}`;
+            },
+
+            set fullName(value){
+              const array = value.split(" ");
+                this.firstName = array[0];
+                this.middleName = array[1];
+                this.lastName = array[2];
+            }
+        }
+
+        person.fullName = "Dina Putri Lestari";
+        console.table(person);
+       
+
+    </script>
+</body>
+</html>

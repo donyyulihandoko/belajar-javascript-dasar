@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For in</title>
+</head>
+<body>
+    <script>
+
+        const person = {
+            firstname: "Dony",
+            middlename: "Yuli",
+            lastname: "Handoko"
+
+        }
+
+        for(const a in person){
+            document.writeln(`<p> ${a} : ${person[a]} </p>`)
+        }
+
+        const person2 = ["Dony", "Yuli", "Handoko"];
+
+        for(const index in person2){
+            document.writeln(`<p>${index} : ${person2[index]}</p>`)
+        }
+    </script>
+</body>
+</html>
